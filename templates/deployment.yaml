@@ -1,0 +1,45 @@
+# k8s deployment configuration for nginx
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+        - name: nginx
+          image: durrellgemuh/travel-website:latest
+          ports:
+            - containerPort: 80
+
+
+
+
+
+# Vertical Pod Autoscaler to adjust resource requests and limits for nginx 
+#---
+#apiVersion: autoscaling/v2
+#kind: HorizontalPodAutoscaler
+#metadata:
+#  name: nginx-hpa
+#spec:
+#  scaleTargetRef:
+#    apiVersion: v1   # corrected (was appVersion)
+#    kind: Deployment
+#    name: nginx-deployment
+#  minReplicas: 1
+#  maxReplicas: 10
+#  metrics:
+#    - type: Resource
+#      resource:
+#        name: cpu
+#        target:
+#          type: Utilization
+#          averageUtilization: 50
